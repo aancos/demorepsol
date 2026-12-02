@@ -14,6 +14,8 @@ define table zas_d_asist {
   studentname        : abap.char(80);
   status             : abap.char(1);
   remarks            : abap.char(120);
+  statustext         : abap.char(12);
+  statuscriticality  : abap.int1;
   "%admin"           : include sych_bdl_draft_admin_inc;
 
 }
