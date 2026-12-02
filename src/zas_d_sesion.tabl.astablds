@@ -1,0 +1,16 @@
+@EndUserText.label : 'Draft - Sesion'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_d_sesion {
+
+  key mandt          : mandt not null;
+  key sessionuuid    : sysuuid_x16 not null;
+  courseuuid         : sysuuid_x16;
+  sessiondate        : abap.dats;
+  topic              : abap.char(120);
+  locallastchangedat : abp_locinst_lastchange_tstmpl;
+  "%admin"           : include sych_bdl_draft_admin_inc;
+
+}

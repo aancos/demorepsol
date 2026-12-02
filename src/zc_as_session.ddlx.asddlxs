@@ -1,0 +1,37 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Sesion',
+  typeNamePlural: 'Sesiones',
+  title: { type: #STANDARD, value: 'SessionDate' },
+  description: { type: #STANDARD, value: 'Topic' }
+}
+@UI.presentationVariant: [{ sortOrder: [{ by: 'SessionDate', direction: #DESC }] }]
+annotate entity ZC_AS_Session with
+{
+  @UI.facet: [
+    { id: 'Session',    purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Datos de la sesion', position: 10 },
+    { id: 'Attendance', purpose: #STANDARD, type: #LINEITEM_REFERENCE,       label: 'Asistencia',         position: 20, targetElement: '_Attendance' }
+  ]
+
+  @UI.hidden: true
+  SessionUUID;
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [
+    { position: 10 },
+    { position: 5, type: #FOR_ACTION, dataAction: 'generateAttendance', label: 'Generar lista de asistencia' }
+  ]
+  @EndUserText.label: 'Fecha'
+  SessionDate;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Tema'
+  Topic;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

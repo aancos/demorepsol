@@ -1,0 +1,11 @@
+@EndUserText.label: 'Control de asistencia a cursos'
+define service ZUI_AS_Asistencia {
+  expose ZC_AS_Course        as Course;
+  expose ZC_AS_Student       as Student;
+  expose ZC_AS_Session       as Session;
+  expose ZC_AS_Attendance    as Attendance;
+
+  // Informe de asistencia (solo lectura)
+  expose ZC_AS_CourseReport  as CourseReport;
+  expose ZC_AS_StudentReport as StudentReport;
+}

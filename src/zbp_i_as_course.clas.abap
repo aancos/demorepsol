@@ -1,0 +1,13 @@
+CLASS zbp_i_as_course DEFINITION
+  PUBLIC
+  ABSTRACT
+  FINAL
+  FOR BEHAVIOR OF zi_as_course.
+
+ENDCLASS.
+
+
+
+CLASS zbp_i_as_course IMPLEMENTATION.
+
+ENDCLASS.

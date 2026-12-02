@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Alumno',
+  typeNamePlural: 'Alumnos',
+  title: { type: #STANDARD, value: 'StudentName' },
+  description: { type: #STANDARD, value: 'StudentID' }
+}
+annotate entity ZC_AS_Student with
+{
+  @UI.facet: [
+    { id: 'Student', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Alumno', position: 10 }
+  ]
+
+  @UI.hidden: true
+  StudentUUID;
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  @EndUserText.label: 'N.o alumno'
+  StudentID;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Nombre'
+  StudentName;
+
+  @UI.lineItem: [{ position: 30, importance: #MEDIUM }]
+  @UI.identification: [{ position: 30 }]
+  @EndUserText.label: 'Email'
+  Email;
+
+  @UI.lineItem: [{ position: 40, importance: #HIGH }]
+  @EndUserText.label: 'Sesiones'
+  SessionsTotal;
+
+  @UI.lineItem: [{ position: 50, importance: #HIGH }]
+  @EndUserText.label: 'Asistidas'
+  SessionsAttended;
+
+  @UI.lineItem: [{ position: 60, importance: #HIGH, criticality: 'AttendanceCriticality', criticalityRepresentation: #WITHOUT_ICON }]
+  @EndUserText.label: '% asistencia'
+  AttendancePct;
+
+  @UI.hidden: true
+  AttendanceCriticality;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

@@ -1,0 +1,15 @@
+@EndUserText.label : 'Sesion del curso'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_sesion {
+
+  key client            : abap.clnt not null;
+  key session_uuid      : sysuuid_x16 not null;
+  course_uuid           : sysuuid_x16;
+  session_date          : abap.dats;
+  topic                 : abap.char(120);
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

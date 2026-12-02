@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Curso',
+  typeNamePlural: 'Cursos',
+  title: { type: #STANDARD, value: 'CourseName' },
+  description: { type: #STANDARD, value: 'CourseID' }
+}
+@UI.presentationVariant: [{ sortOrder: [{ by: 'StartDate', direction: #DESC }] }]
+annotate entity ZC_AS_Course with
+{
+  @UI.facet: [
+    { id: 'Course',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Datos del curso', position: 10 },
+    { id: 'Student', purpose: #STANDARD, type: #LINEITEM_REFERENCE,       label: 'Alumnos',         position: 20, targetElement: '_Student' },
+    { id: 'Session', purpose: #STANDARD, type: #LINEITEM_REFERENCE,       label: 'Sesiones',        position: 30, targetElement: '_Session' }
+  ]
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Codigo'
+  CourseID;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Curso'
+  CourseName;
+
+  @UI.identification: [{ position: 30 }]
+  @UI.multiLineText: true
+  @EndUserText.label: 'Descripcion'
+  Description;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 40 }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Profesor'
+  Teacher;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @UI.identification: [{ position: 50 }]
+  @EndUserText.label: 'Inicio'
+  StartDate;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @UI.identification: [{ position: 60 }]
+  @EndUserText.label: 'Fin'
+  EndDate;
+
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  @UI.identification: [{ position: 70 }]
+  @EndUserText.label: '% minimo de asistencia'
+  MinAttendance;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}

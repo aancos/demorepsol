@@ -1,0 +1,16 @@
+@EndUserText.label : 'Alumno del curso'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_alumno {
+
+  key client            : abap.clnt not null;
+  key student_uuid      : sysuuid_x16 not null;
+  course_uuid           : sysuuid_x16;
+  student_id            : abap.char(10);
+  student_name          : abap.char(80);
+  email                 : abap.char(120);
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

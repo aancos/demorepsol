@@ -1,0 +1,23 @@
+@EndUserText.label : 'Curso'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_curso {
+
+  key client            : abap.clnt not null;
+  key course_uuid       : sysuuid_x16 not null;
+  course_id             : abap.char(10);
+  course_name           : abap.char(80);
+  description           : abap.char(255);
+  teacher               : abap.char(80);
+  start_date            : abap.dats;
+  end_date              : abap.dats;
+  min_attendance        : abap.int1;
+  local_created_by      : abp_creation_user;
+  local_created_at      : abp_creation_tstmpl;
+  local_last_changed_by : abp_locinst_lastchange_user;
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+  last_changed_at       : abp_lastchange_tstmpl;
+
+}

@@ -1,0 +1,60 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Alumno',
+  typeNamePlural: 'Asistencia por alumno',
+  title: { type: #STANDARD, value: 'StudentName' },
+  description: { type: #STANDARD, value: 'StudentID' }
+}
+@UI.presentationVariant: [{ sortOrder: [{ by: 'AttendancePct', direction: #ASC }] }]
+annotate entity ZC_AS_StudentReport with
+{
+  @UI.hidden: true
+  StudentUUID;
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.hidden: true
+  CourseID;
+
+  @UI.hidden: true
+  CourseName;
+
+  @UI.hidden: true
+  MinAttendance;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @EndUserText.label: 'N.o alumno'
+  StudentID;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @EndUserText.label: 'Alumno'
+  StudentName;
+
+  @UI.lineItem: [{ position: 30, importance: #MEDIUM }]
+  @EndUserText.label: 'Sesiones'
+  SessionsTotal;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @EndUserText.label: 'Presente'
+  SessionsPresent;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @EndUserText.label: 'Ausente'
+  SessionsAbsent;
+
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  @EndUserText.label: 'Justificado'
+  SessionsJustified;
+
+  @UI.lineItem: [{ position: 70, importance: #HIGH }]
+  @EndUserText.label: 'Asistidas'
+  SessionsAttended;
+
+  @UI.lineItem: [{ position: 80, importance: #HIGH, criticality: 'AttendanceCriticality', criticalityRepresentation: #WITHOUT_ICON }]
+  @EndUserText.label: '% asistencia'
+  AttendancePct;
+
+  @UI.hidden: true
+  AttendanceCriticality;
+}

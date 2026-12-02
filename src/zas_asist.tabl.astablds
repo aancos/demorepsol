@@ -1,0 +1,19 @@
+@EndUserText.label : 'Asistencia'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_asist {
+
+  key client            : abap.clnt not null;
+  key attendance_uuid   : sysuuid_x16 not null;
+  session_uuid          : sysuuid_x16;
+  course_uuid           : sysuuid_x16;
+  student_uuid          : sysuuid_x16;
+  student_id            : abap.char(10);
+  student_name          : abap.char(80);
+  status                : abap.char(1);
+  remarks               : abap.char(120);
+  local_last_changed_at : abp_locinst_lastchange_tstmpl;
+
+}

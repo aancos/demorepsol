@@ -1,0 +1,20 @@
+@EndUserText.label : 'Draft - Asistencia'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zas_d_asist {
+
+  key mandt          : mandt not null;
+  key attendanceuuid : sysuuid_x16 not null;
+  sessionuuid        : sysuuid_x16;
+  courseuuid         : sysuuid_x16;
+  studentuuid        : sysuuid_x16;
+  studentid          : abap.char(10);
+  studentname        : abap.char(80);
+  status             : abap.char(1);
+  remarks            : abap.char(120);
+  locallastchangedat : abp_locinst_lastchange_tstmpl;
+  "%admin"           : include sych_bdl_draft_admin_inc;
+
+}

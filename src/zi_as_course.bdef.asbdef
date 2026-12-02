@@ -1,0 +1,147 @@
+managed implementation in class zbp_i_as_course unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_AS_Course alias Course
+persistent table zas_curso
+draft table zas_d_curso
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) CourseUUID;
+  field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) CourseID, CourseName, StartDate, EndDate;
+
+  association _Student { create; with draft; }
+  association _Session { create; with draft; }
+
+  determination setDefaults on modify { create; }
+  validation validateCourse on save { create; update; field StartDate, EndDate, MinAttendance; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateCourse;
+    validation Session~validateSession;
+  }
+
+  mapping for zas_curso
+  {
+    CourseUUID         = course_uuid;
+    CourseID           = course_id;
+    CourseName         = course_name;
+    Description        = description;
+    Teacher            = teacher;
+    StartDate          = start_date;
+    EndDate            = end_date;
+    MinAttendance      = min_attendance;
+    LocalCreatedBy     = local_created_by;
+    LocalCreatedAt     = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}
+
+define behavior for ZI_AS_Student alias Student
+persistent table zas_alumno
+draft table zas_d_alumno
+etag dependent by _Course
+lock dependent by _Course
+authorization dependent by _Course
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) StudentUUID;
+  field ( readonly ) CourseUUID, LocalLastChangedAt;
+  field ( readonly ) SessionsTotal, SessionsAttended, AttendancePct, AttendanceCriticality;
+  field ( mandatory ) StudentID, StudentName;
+
+  association _Course { with draft; }
+
+  mapping for zas_alumno
+  {
+    StudentUUID        = student_uuid;
+    CourseUUID         = course_uuid;
+    StudentID          = student_id;
+    StudentName        = student_name;
+    Email              = email;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_AS_Session alias Session
+persistent table zas_sesion
+draft table zas_d_sesion
+etag dependent by _Course
+lock dependent by _Course
+authorization dependent by _Course
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) SessionUUID;
+  field ( readonly ) CourseUUID, LocalLastChangedAt;
+  field ( mandatory ) SessionDate;
+
+  association _Course { with draft; }
+  // Las filas de asistencia solo se crean con la accion generateAttendance
+  association _Attendance { internal create; with draft; }
+
+  action generateAttendance result [1] $self;
+
+  validation validateSession on save { create; update; field SessionDate; }
+
+  mapping for zas_sesion
+  {
+    SessionUUID        = session_uuid;
+    CourseUUID         = course_uuid;
+    SessionDate        = session_date;
+    Topic              = topic;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_AS_Attendance alias Attendance
+persistent table zas_asist
+draft table zas_d_asist
+etag dependent by _Course
+lock dependent by _Course
+authorization dependent by _Course
+{
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) AttendanceUUID;
+  field ( readonly ) SessionUUID, CourseUUID, StudentUUID, StudentID, StudentName, Status, LocalLastChangedAt;
+  field ( readonly ) StatusText, StatusCriticality;
+
+  association _Course { with draft; }
+  association _Session { with draft; }
+
+  action setPresent result [1] $self;
+  action setAbsent result [1] $self;
+  action setJustified result [1] $self;
+
+  mapping for zas_asist
+  {
+    AttendanceUUID     = attendance_uuid;
+    SessionUUID        = session_uuid;
+    CourseUUID         = course_uuid;
+    StudentUUID        = student_uuid;
+    StudentID          = student_id;
+    StudentName        = student_name;
+    Status             = status;
+    Remarks            = remarks;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

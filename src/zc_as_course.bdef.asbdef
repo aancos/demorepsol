@@ -1,0 +1,54 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_AS_Course alias Course
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Student { create; with draft; }
+  use association _Session { create; with draft; }
+}
+
+define behavior for ZC_AS_Student alias Student
+use etag
+{
+  use update;
+  use delete;
+
+  use association _Course { with draft; }
+}
+
+define behavior for ZC_AS_Session alias Session
+use etag
+{
+  use update;
+  use delete;
+
+  use action generateAttendance;
+
+  use association _Course { with draft; }
+  use association _Attendance { with draft; }
+}
+
+define behavior for ZC_AS_Attendance alias Attendance
+use etag
+{
+  use update;
+
+  use action setPresent;
+  use action setAbsent;
+  use action setJustified;
+
+  use association _Course { with draft; }
+  use association _Session { with draft; }
+}

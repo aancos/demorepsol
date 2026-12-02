@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Informe de curso',
+  typeNamePlural: 'Informe de asistencia por curso',
+  title: { type: #STANDARD, value: 'CourseName' },
+  description: { type: #STANDARD, value: 'CourseID' }
+}
+@UI.presentationVariant: [{ sortOrder: [{ by: 'StartDate', direction: #DESC }] }]
+annotate entity ZC_AS_CourseReport with
+{
+  @UI.facet: [
+    { id: 'Summary',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, label: 'Resumen', position: 10, targetQualifier: 'Summary' },
+    { id: 'Students', purpose: #STANDARD, type: #LINEITEM_REFERENCE,   label: 'Asistencia por alumno', position: 20, targetElement: '_Students' }
+  ]
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Codigo'
+  CourseID;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Curso'
+  CourseName;
+
+  @UI.lineItem: [{ position: 30, importance: #MEDIUM }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Profesor'
+  Teacher;
+
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 40 }]
+  @EndUserText.label: 'Inicio'
+  StartDate;
+
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 50 }]
+  @EndUserText.label: 'Fin'
+  EndDate;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 60 }]
+  @EndUserText.label: '% minimo'
+  MinAttendance;
+
+  @UI.lineItem: [{ position: 50, importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 70 }]
+  @EndUserText.label: 'Sesiones'
+  SessionsCount;
+
+  @UI.lineItem: [{ position: 60, importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 80 }]
+  @EndUserText.label: 'Alumnos'
+  StudentsCount;
+
+  @UI.lineItem: [{ position: 70, importance: #HIGH, criticality: 'CourseCriticality', criticalityRepresentation: #WITH_ICON }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 90, criticality: 'CourseCriticality' }]
+  @EndUserText.label: 'Alumnos bajo el minimo'
+  StudentsBelowMin;
+
+  @UI.lineItem: [{ position: 80, importance: #HIGH }]
+  @UI.fieldGroup: [{ qualifier: 'Summary', position: 100 }]
+  @EndUserText.label: '% medio de asistencia'
+  AvgAttendancePct;
+
+  @UI.hidden: true
+  CourseCriticality;
+}

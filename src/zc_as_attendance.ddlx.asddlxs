@@ -1,0 +1,51 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Asistencia',
+  typeNamePlural: 'Asistencias',
+  title: { type: #STANDARD, value: 'StudentName' },
+  description: { type: #STANDARD, value: 'StudentID' }
+}
+annotate entity ZC_AS_Attendance with
+{
+  @UI.hidden: true
+  AttendanceUUID;
+
+  @UI.hidden: true
+  SessionUUID;
+
+  @UI.hidden: true
+  CourseUUID;
+
+  @UI.hidden: true
+  StudentUUID;
+
+  @UI.lineItem: [
+    { position: 10, importance: #HIGH },
+    { position: 100, type: #FOR_ACTION, dataAction: 'setPresent',   label: 'Presente' },
+    { position: 110, type: #FOR_ACTION, dataAction: 'setAbsent',    label: 'Ausente' },
+    { position: 120, type: #FOR_ACTION, dataAction: 'setJustified', label: 'Justificado' }
+  ]
+  @EndUserText.label: 'N.o alumno'
+  StudentID;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @EndUserText.label: 'Alumno'
+  StudentName;
+
+  @UI.hidden: true
+  Status;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH, criticality: 'StatusCriticality', criticalityRepresentation: #WITH_ICON }]
+  @EndUserText.label: 'Estado'
+  StatusText;
+
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @EndUserText.label: 'Observaciones'
+  Remarks;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
