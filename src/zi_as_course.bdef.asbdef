@@ -62,7 +62,7 @@ authorization dependent by _Course
   delete;
 
   field ( numbering : managed, readonly ) StudentUUID;
-  field ( readonly ) CourseUUID, LocalLastChangedAt;
+  field ( readonly ) CourseUUID;
   field ( readonly ) SessionsTotal, SessionsAttended, AttendancePct, AttendanceCriticality;
   field ( mandatory ) StudentID, StudentName;
 
@@ -75,7 +75,6 @@ authorization dependent by _Course
     StudentID          = student_id;
     StudentName        = student_name;
     Email              = email;
-    LocalLastChangedAt = local_last_changed_at;
   }
 }
 
@@ -90,7 +89,7 @@ authorization dependent by _Course
   delete;
 
   field ( numbering : managed, readonly ) SessionUUID;
-  field ( readonly ) CourseUUID, LocalLastChangedAt;
+  field ( readonly ) CourseUUID;
   field ( mandatory ) SessionDate;
 
   association _Course { with draft; }
@@ -107,7 +106,6 @@ authorization dependent by _Course
     CourseUUID         = course_uuid;
     SessionDate        = session_date;
     Topic              = topic;
-    LocalLastChangedAt = local_last_changed_at;
   }
 }
 
@@ -122,7 +120,7 @@ authorization dependent by _Course
   delete;
 
   field ( numbering : managed, readonly ) AttendanceUUID;
-  field ( readonly ) SessionUUID, CourseUUID, StudentUUID, StudentID, StudentName, Status, LocalLastChangedAt;
+  field ( readonly ) SessionUUID, CourseUUID, StudentUUID, StudentID, StudentName, Status;
   field ( readonly ) StatusText, StatusCriticality;
 
   association _Course { with draft; }
@@ -142,6 +140,5 @@ authorization dependent by _Course
     StudentName        = student_name;
     Status             = status;
     Remarks            = remarks;
-    LocalLastChangedAt = local_last_changed_at;
   }
 }

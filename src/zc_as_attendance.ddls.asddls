@@ -14,7 +14,6 @@ define view entity ZC_AS_Attendance
       StatusText,
       StatusCriticality,
       Remarks,
-      LocalLastChangedAt,
 
       _Session : redirected to parent ZC_AS_Session,
       _Course  : redirected to ZC_AS_Course

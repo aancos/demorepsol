@@ -31,7 +31,4 @@ annotate entity ZC_AS_Session with
   @UI.identification: [{ position: 20 }]
   @EndUserText.label: 'Tema'
   Topic;
-
-  @UI.hidden: true
-  LocalLastChangedAt;
 }

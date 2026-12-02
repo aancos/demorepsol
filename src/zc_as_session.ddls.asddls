@@ -8,7 +8,6 @@ define view entity ZC_AS_Session
       CourseUUID,
       SessionDate,
       Topic,
-      LocalLastChangedAt,
 
       _Course     : redirected to parent ZC_AS_Course,
       _Attendance : redirected to composition child ZC_AS_Attendance

@@ -5,7 +5,6 @@ define service ZUI_AS_Asistencia {
   expose ZC_AS_Session       as Session;
   expose ZC_AS_Attendance    as Attendance;
 
-  // Informe de asistencia (solo lectura)
   expose ZC_AS_CourseReport  as CourseReport;
   expose ZC_AS_StudentReport as StudentReport;
 }

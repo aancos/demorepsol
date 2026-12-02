@@ -10,6 +10,5 @@ define table zas_sesion {
   course_uuid           : sysuuid_x16;
   session_date          : abap.dats;
   topic                 : abap.char(120);
-  local_last_changed_at : abp_locinst_lastchange_tstmpl;
 
 }

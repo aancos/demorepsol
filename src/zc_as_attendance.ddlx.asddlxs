@@ -45,7 +45,4 @@ annotate entity ZC_AS_Attendance with
   @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
   @EndUserText.label: 'Observaciones'
   Remarks;
-
-  @UI.hidden: true
-  LocalLastChangedAt;
 }

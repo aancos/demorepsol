@@ -10,9 +10,6 @@ define view entity ZI_AS_Session
       session_date          as SessionDate,
       topic                 as Topic,
 
-      @Semantics.systemDateTime.localInstanceLastChangedAt: true
-      local_last_changed_at as LocalLastChangedAt,
-
       _Course,
       _Attendance
 }

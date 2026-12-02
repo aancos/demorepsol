@@ -33,8 +33,5 @@ define view entity ZI_AS_Student
         end
         as abap.int1 )           as AttendanceCriticality,
 
-      @Semantics.systemDateTime.localInstanceLastChangedAt: true
-      Student.local_last_changed_at as LocalLastChangedAt,
-
       _Course
 }

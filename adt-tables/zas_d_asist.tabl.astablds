@@ -14,7 +14,6 @@ define table zas_d_asist {
   studentname        : abap.char(80);
   status             : abap.char(1);
   remarks            : abap.char(120);
-  locallastchangedat : abp_locinst_lastchange_tstmpl;
   "%admin"           : include sych_bdl_draft_admin_inc;
 
 }

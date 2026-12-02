@@ -11,6 +11,5 @@ define table zas_alumno {
   student_id            : abap.char(10);
   student_name          : abap.char(80);
   email                 : abap.char(120);
-  local_last_changed_at : abp_locinst_lastchange_tstmpl;
 
 }

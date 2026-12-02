@@ -11,7 +11,6 @@ define table zas_d_alumno {
   studentid          : abap.char(10);
   studentname        : abap.char(80);
   email              : abap.char(120);
-  locallastchangedat : abp_locinst_lastchange_tstmpl;
   "%admin"           : include sych_bdl_draft_admin_inc;
 
 }

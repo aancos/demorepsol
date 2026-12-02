@@ -13,7 +13,6 @@ define view entity ZC_AS_Student
       SessionsAttended,
       AttendancePct,
       AttendanceCriticality,
-      LocalLastChangedAt,
 
       _Course : redirected to parent ZC_AS_Course
 }

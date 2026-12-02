@@ -46,7 +46,4 @@ annotate entity ZC_AS_Student with
 
   @UI.hidden: true
   AttendanceCriticality;
-
-  @UI.hidden: true
-  LocalLastChangedAt;
 }

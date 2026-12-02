@@ -30,9 +30,6 @@ define view entity ZI_AS_Attendance
 
       remarks                 as Remarks,
 
-      @Semantics.systemDateTime.localInstanceLastChangedAt: true
-      local_last_changed_at   as LocalLastChangedAt,
-
       _Session,
       _Course
 }

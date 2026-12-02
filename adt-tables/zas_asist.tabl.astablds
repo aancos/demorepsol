@@ -14,6 +14,5 @@ define table zas_asist {
   student_name          : abap.char(80);
   status                : abap.char(1);
   remarks               : abap.char(120);
-  local_last_changed_at : abp_locinst_lastchange_tstmpl;
 
 }
