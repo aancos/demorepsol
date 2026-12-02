@@ -152,7 +152,7 @@ Alternativa sin abapGit: crea cada objeto en ADT y pega el contenido de `src/` (
 
 | Si tu release… | Qué cambiar |
 |---|---|
-| No admite `new_message_with_text` (anterior a 2022) | Crear una clase de mensajes `ZAS_MSG` (SE91 / ADT) y sustituir `new_message_with_text( ... )` por `new_message( id = 'ZAS_MSG' number = nnn severity = ... )`. |
+| Quieres mensajes propios | Los mensajes usan la clase estándar `00` nº `398` (`& & & &`) para funcionar en cualquier release on-premise. Si prefieres textos traducibles, crea una clase de mensajes `ZAS_MSG` y cambia `id` y `number` en las llamadas a `new_message( ... )`. En BTP la clase `00` puede no estar disponible: allí usa `new_message_with_text( ... )`. |
 | No admite tablas definidas como código fuente (`.astablds`) | Crear las tablas en SE11 con los mismos campos y tipos de datos. La estructura draft es `sych_bdl_draft_admin_inc` incluida como `%admin`. |
 | No admite `strict ( 2 )` | Usar `strict;` y revisar los avisos del BDEF. |
 

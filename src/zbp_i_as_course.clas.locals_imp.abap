@@ -67,9 +67,8 @@ CLASS lhc_course IMPLEMENTATION.
         APPEND VALUE #( %tky = course-%tky ) TO failed-course.
         APPEND VALUE #( %tky        = course-%tky
                         %state_area = 'VALIDATE_COURSE'
-                        %msg        = new_message_with_text(
-                                        severity = if_abap_behv_message=>severity-error
-                                        text     = 'La fecha de fin no puede ser anterior a la de inicio' )
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'La fecha de fin no puede ser' v2 = 'anterior a la de inicio' )
                         %element-EndDate = if_abap_behv=>mk-on ) TO reported-course.
       ENDIF.
 
@@ -77,9 +76,8 @@ CLASS lhc_course IMPLEMENTATION.
         APPEND VALUE #( %tky = course-%tky ) TO failed-course.
         APPEND VALUE #( %tky        = course-%tky
                         %state_area = 'VALIDATE_COURSE'
-                        %msg        = new_message_with_text(
-                                        severity = if_abap_behv_message=>severity-error
-                                        text     = 'El porcentaje minimo de asistencia debe estar entre 0 y 100' )
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El porcentaje minimo de asistencia' v2 = 'debe estar entre 0 y 100' )
                         %element-MinAttendance = if_abap_behv=>mk-on ) TO reported-course.
       ENDIF.
     ENDLOOP.
@@ -149,9 +147,8 @@ CLASS lhc_session IMPLEMENTATION.
 
       APPEND VALUE #(
         %tky = session-%tky
-        %msg = new_message_with_text(
-                 severity = if_abap_behv_message=>severity-success
-                 text     = |{ lines( new_students ) } alumno(s) anadido(s) a la lista de asistencia| ) )
+        %msg = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-success
+                 v1 = |{ lines( new_students ) }| v2 = 'alumno(s) anadido(s)' v3 = 'a la lista de asistencia' ) )
         TO reported-session.
     ENDLOOP.
 
@@ -207,9 +204,8 @@ CLASS lhc_session IMPLEMENTATION.
         APPEND VALUE #( %tky = session-%tky ) TO failed-session.
         APPEND VALUE #( %tky        = session-%tky
                         %state_area = 'VALIDATE_SESSION'
-                        %msg        = new_message_with_text(
-                                        severity = if_abap_behv_message=>severity-error
-                                        text     = 'La fecha de la sesion debe estar dentro de las fechas del curso' )
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'La fecha de la sesion debe estar dentro' v2 = 'de las fechas del curso' )
                         %element-SessionDate = if_abap_behv=>mk-on ) TO reported-session.
       ENDIF.
     ENDLOOP.
@@ -231,35 +227,46 @@ CLASS lhc_attendance DEFINITION INHERITING FROM cl_abap_behavior_handler.
 
     METHODS setJustified FOR MODIFY
       IMPORTING keys FOR ACTION Attendance~setJustified RESULT result.
-
-    METHODS change_status
-      IMPORTING keys          TYPE TABLE FOR ACTION IMPORT zi_as_course\\Attendance~setPresent
-                new_status    TYPE zi_as_attendance-Status
-      RETURNING VALUE(result) TYPE TABLE FOR ACTION RESULT zi_as_course\\Attendance~setPresent.
 ENDCLASS.
 
 CLASS lhc_attendance IMPLEMENTATION.
 
   METHOD setPresent.
-    result = change_status( keys       = keys
-                            new_status = lif_attendance_status=>present ).
-  ENDMETHOD.
-
-  METHOD setAbsent.
-    result = CORRESPONDING #( change_status( keys       = CORRESPONDING #( keys )
-                                             new_status = lif_attendance_status=>absent ) ).
-  ENDMETHOD.
-
-  METHOD setJustified.
-    result = CORRESPONDING #( change_status( keys       = CORRESPONDING #( keys )
-                                             new_status = lif_attendance_status=>justified ) ).
-  ENDMETHOD.
-
-  METHOD change_status.
     MODIFY ENTITIES OF zi_as_course IN LOCAL MODE
       ENTITY Attendance
         UPDATE FIELDS ( Status )
-        WITH VALUE #( FOR key IN keys ( %tky = key-%tky Status = new_status ) ).
+        WITH VALUE #( FOR key IN keys ( %tky = key-%tky
+                                        Status = lif_attendance_status=>present ) ).
+
+    READ ENTITIES OF zi_as_course IN LOCAL MODE
+      ENTITY Attendance
+        ALL FIELDS WITH CORRESPONDING #( keys )
+        RESULT DATA(attendances).
+
+    result = VALUE #( FOR a IN attendances ( %tky = a-%tky %param = a ) ).
+  ENDMETHOD.
+
+  METHOD setAbsent.
+    MODIFY ENTITIES OF zi_as_course IN LOCAL MODE
+      ENTITY Attendance
+        UPDATE FIELDS ( Status )
+        WITH VALUE #( FOR key IN keys ( %tky = key-%tky
+                                        Status = lif_attendance_status=>absent ) ).
+
+    READ ENTITIES OF zi_as_course IN LOCAL MODE
+      ENTITY Attendance
+        ALL FIELDS WITH CORRESPONDING #( keys )
+        RESULT DATA(attendances).
+
+    result = VALUE #( FOR a IN attendances ( %tky = a-%tky %param = a ) ).
+  ENDMETHOD.
+
+  METHOD setJustified.
+    MODIFY ENTITIES OF zi_as_course IN LOCAL MODE
+      ENTITY Attendance
+        UPDATE FIELDS ( Status )
+        WITH VALUE #( FOR key IN keys ( %tky = key-%tky
+                                        Status = lif_attendance_status=>justified ) ).
 
     READ ENTITIES OF zi_as_course IN LOCAL MODE
       ENTITY Attendance
