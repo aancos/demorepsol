@@ -90,9 +90,23 @@ Solo lectura, sobre datos **activos** (los borradores sin guardar no cuentan). S
 - Detalle del curso: resumen + tabla por alumno (presente / ausente / justificado / % de asistencia, ordenada de menor a mayor %).
 - Vistas: `ZC_AS_CourseReport`, `ZC_AS_StudentReport` y las auxiliares `ZI_AS_CourseStudents`, `ZI_AS_CourseSessions`.
 
-## Orden de creación en ADT (paquete p. ej. `ZAS_ASISTENCIA`)
+## Importación con abapGit (recomendada)
 
-Los ficheros de `src/` llevan la extensión de ADT/abapGit. Crea cada objeto en ADT y pega el contenido, en este orden:
+`src/` contiene el código fuente y los XML de metadatos de abapGit (`.tabl.xml`, `.ddls.xml`, `.ddlx.xml`, `.bdef.xml`, `.srvd.xml`, `.clas.xml`, `package.devc.xml`). Los XML se han generado a partir de ejemplos reales de abapGit, pero **no se han probado contra un sistema**.
+
+1. Crea el paquete `ZAS_ASISTENCIA` (con transporte si es on-premise).
+2. En abapGit: *New Online* → URL de este repositorio → paquete `ZAS_ASISTENCIA` → *Pull*.
+3. Activa todos los objetos inactivos (en ADT: *Ctrl+Shift+F3*, o desde abapGit). Hay dependencias circulares entre vistas, así que actívalas juntas.
+4. **Crea el service binding a mano** `ZUI_AS_ASISTENCIA_O4` (tipo *OData V4 – UI*, service definition `ZUI_AS_ASISTENCIA`), actívalo y pulsa *Publish*: no se incluye su XML porque depende del sistema.
+
+Notas:
+- Los lenguajes de ABAP de los objetos no están fijados en los XML: heredan el del paquete.
+- Las tablas están en XML clásico (DD02V/DD03P), no como código fuente. Las versiones en código fuente (`.astablds`) están en [adt-tables/](adt-tables/) por si prefieres crearlas a mano en ADT.
+- Si abapGit protesta por algún XML, usa el método manual de abajo.
+
+## Orden de creación manual en ADT (paquete p. ej. `ZAS_ASISTENCIA`)
+
+Alternativa sin abapGit: crea cada objeto en ADT y pega el contenido de `src/` (las tablas están en `adt-tables/`), en este orden:
 
 1. Tablas: `zas_curso`, `zas_alumno`, `zas_sesion`, `zas_asist`
 2. Tablas draft: `zas_d_curso`, `zas_d_alumno`, `zas_d_sesion`, `zas_d_asist`
@@ -154,7 +168,6 @@ Los ficheros de `src/` llevan la extensión de ADT/abapGit. Crea cada objeto en 
 ## Aviso
 
 No se ha podido compilar contra un sistema ABAP, así que **es posible que haya errores menores de sintaxis** al activar.
-Tampoco se incluyen los XML de metadatos de abapGit, por eso la importación es manual.
 Si prefieres renombrar el prefijo `ZAS_`, haz un buscar/reemplazar global.
 
 Limitaciones conocidas:
