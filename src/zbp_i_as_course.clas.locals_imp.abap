@@ -53,14 +53,39 @@ CLASS lhc_course IMPLEMENTATION.
   METHOD validateCourse.
     READ ENTITIES OF zi_as_course IN LOCAL MODE
       ENTITY Course
-        FIELDS ( Teacher StartDate EndDate MinAttendance )
+        FIELDS ( CourseID CourseName Teacher StartDate EndDate MinAttendance )
         WITH CORRESPONDING #( keys )
-      RESULT DATA(courses).
+      RESULT DATA(courses)
+      ENTITY Course BY \_Session
+        FIELDS ( CourseUUID SessionDate )
+        WITH CORRESPONDING #( keys )
+      RESULT DATA(sessions).
+
+    DATA out_of_range TYPE abap_bool.
 
     LOOP AT courses INTO DATA(course).
       " Limpia mensajes anteriores de esta validacion
       APPEND VALUE #( %tky        = course-%tky
                       %state_area = 'VALIDATE_COURSE' ) TO reported-course.
+
+      " Campos obligatorios
+      IF course-CourseID IS INITIAL.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El codigo del curso es obligatorio' )
+                        %element-CourseID = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
+
+      IF course-CourseName IS INITIAL.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El nombre del curso es obligatorio' )
+                        %element-CourseName = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
 
       IF course-Teacher IS INITIAL.
         APPEND VALUE #( %tky = course-%tky ) TO failed-course.
@@ -71,6 +96,25 @@ CLASS lhc_course IMPLEMENTATION.
                         %element-Teacher = if_abap_behv=>mk-on ) TO reported-course.
       ENDIF.
 
+      IF course-StartDate IS INITIAL.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'La fecha de inicio es obligatoria' )
+                        %element-StartDate = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
+
+      IF course-EndDate IS INITIAL.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'La fecha de fin es obligatoria' )
+                        %element-EndDate = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
+
+      " Control de fechas
       IF course-StartDate IS NOT INITIAL AND course-EndDate IS NOT INITIAL
          AND course-EndDate < course-StartDate.
         APPEND VALUE #( %tky = course-%tky ) TO failed-course.
@@ -81,6 +125,30 @@ CLASS lhc_course IMPLEMENTATION.
                         %element-EndDate = if_abap_behv=>mk-on ) TO reported-course.
       ENDIF.
 
+      " Las sesiones ya creadas deben seguir dentro del rango de fechas del curso
+      CLEAR out_of_range.
+      IF course-StartDate IS NOT INITIAL AND course-EndDate IS NOT INITIAL
+         AND course-EndDate >= course-StartDate.
+        LOOP AT sessions INTO DATA(sess) WHERE CourseUUID = course-CourseUUID
+                                           AND %is_draft  = course-%is_draft.
+          IF sess-SessionDate IS NOT INITIAL
+             AND ( sess-SessionDate < course-StartDate OR sess-SessionDate > course-EndDate ).
+            out_of_range = abap_true.
+            EXIT.
+          ENDIF.
+        ENDLOOP.
+      ENDIF.
+      IF out_of_range = abap_true.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'Hay sesiones fuera del rango' v2 = 'de fechas del curso' )
+                        %element-StartDate = if_abap_behv=>mk-on
+                        %element-EndDate   = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
+
+      " Porcentaje minimo de asistencia
       IF course-MinAttendance > 100.
         APPEND VALUE #( %tky = course-%tky ) TO failed-course.
         APPEND VALUE #( %tky        = course-%tky
@@ -88,6 +156,52 @@ CLASS lhc_course IMPLEMENTATION.
                         %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
                                         v1 = 'El porcentaje minimo de asistencia' v2 = 'debe estar entre 0 y 100' )
                         %element-MinAttendance = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
+    ENDLOOP.
+  ENDMETHOD.
+
+ENDCLASS.
+
+
+*--------------------------------------------------------------------*
+* Alumno
+*--------------------------------------------------------------------*
+CLASS lhc_student DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    METHODS validateStudent FOR VALIDATE ON SAVE
+      IMPORTING keys FOR Student~validateStudent.
+ENDCLASS.
+
+CLASS lhc_student IMPLEMENTATION.
+
+  METHOD validateStudent.
+    READ ENTITIES OF zi_as_course IN LOCAL MODE
+      ENTITY Student
+        FIELDS ( StudentID StudentName )
+        WITH CORRESPONDING #( keys )
+      RESULT DATA(students).
+
+    LOOP AT students INTO DATA(student).
+      " Limpia mensajes anteriores de esta validacion
+      APPEND VALUE #( %tky        = student-%tky
+                      %state_area = 'VALIDATE_STUDENT' ) TO reported-student.
+
+      IF student-StudentID IS INITIAL.
+        APPEND VALUE #( %tky = student-%tky ) TO failed-student.
+        APPEND VALUE #( %tky        = student-%tky
+                        %state_area = 'VALIDATE_STUDENT'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El numero de alumno es obligatorio' )
+                        %element-StudentID = if_abap_behv=>mk-on ) TO reported-student.
+      ENDIF.
+
+      IF student-StudentName IS INITIAL.
+        APPEND VALUE #( %tky = student-%tky ) TO failed-student.
+        APPEND VALUE #( %tky        = student-%tky
+                        %state_area = 'VALIDATE_STUDENT'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El nombre del alumno es obligatorio' )
+                        %element-StudentName = if_abap_behv=>mk-on ) TO reported-student.
       ENDIF.
     ENDLOOP.
   ENDMETHOD.
@@ -202,6 +316,16 @@ CLASS lhc_session IMPLEMENTATION.
       APPEND VALUE #( %tky        = session-%tky
                       %state_area = 'VALIDATE_SESSION' ) TO reported-session.
 
+      IF session-SessionDate IS INITIAL.
+        APPEND VALUE #( %tky = session-%tky ) TO failed-session.
+        APPEND VALUE #( %tky        = session-%tky
+                        %state_area = 'VALIDATE_SESSION'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'La fecha de la sesion es obligatoria' )
+                        %element-SessionDate = if_abap_behv=>mk-on ) TO reported-session.
+        CONTINUE.
+      ENDIF.
+
       READ ENTITIES OF zi_as_course IN LOCAL MODE
         ENTITY Course
           FIELDS ( StartDate EndDate )
@@ -211,10 +335,6 @@ CLASS lhc_session IMPLEMENTATION.
 
       CHECK courses IS NOT INITIAL.
       DATA(course) = courses[ 1 ].
-
-      IF session-SessionDate IS INITIAL.
-        CONTINUE.
-      ENDIF.
 
       IF ( course-StartDate IS NOT INITIAL AND session-SessionDate < course-StartDate )
          OR ( course-EndDate IS NOT INITIAL AND session-SessionDate > course-EndDate ).

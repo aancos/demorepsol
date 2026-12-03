@@ -21,7 +21,7 @@ authorization master ( global )
   association _Session { create; with draft; }
 
   determination setDefaults on modify { create; }
-  validation validateCourse on save { create; update; field Teacher, StartDate, EndDate, MinAttendance; }
+  validation validateCourse on save { create; update; field CourseID, CourseName, Teacher, StartDate, EndDate, MinAttendance; }
 
   draft action Edit;
   draft action Activate optimized;
@@ -30,6 +30,7 @@ authorization master ( global )
   draft determine action Prepare
   {
     validation validateCourse;
+    validation Student~validateStudent;
     validation Session~validateSession;
   }
 
@@ -67,6 +68,8 @@ authorization dependent by _Course
   field ( mandatory ) StudentID, StudentName;
 
   association _Course { with draft; }
+
+  validation validateStudent on save { create; update; field StudentID, StudentName; }
 
   mapping for zas_alumno
   {
