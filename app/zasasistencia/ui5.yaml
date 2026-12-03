@@ -20,7 +20,7 @@ server:
         backend:
           - path: /sap
             # Destino de BAS hacia el S/4HANA on-premise (ajusta el nombre)
-            destination: S4_Antonio
+            destination: S4D_Antonio
             # url: https://host:puerto   # alternativa sin destino (solo desarrollo local)
             # client: "100"
     - name: fiori-tools-appreload
