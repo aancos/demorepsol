@@ -21,7 +21,7 @@ authorization master ( global )
   association _Session { create; with draft; }
 
   determination setDefaults on modify { create; }
-  validation validateCourse on save { create; update; field StartDate, EndDate, MinAttendance; }
+  validation validateCourse on save { create; update; field Teacher, StartDate, EndDate, MinAttendance; }
 
   draft action Edit;
   draft action Activate optimized;

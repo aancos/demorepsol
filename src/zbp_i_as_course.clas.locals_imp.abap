@@ -53,7 +53,7 @@ CLASS lhc_course IMPLEMENTATION.
   METHOD validateCourse.
     READ ENTITIES OF zi_as_course IN LOCAL MODE
       ENTITY Course
-        FIELDS ( StartDate EndDate MinAttendance )
+        FIELDS ( Teacher StartDate EndDate MinAttendance )
         WITH CORRESPONDING #( keys )
       RESULT DATA(courses).
 
@@ -61,6 +61,15 @@ CLASS lhc_course IMPLEMENTATION.
       " Limpia mensajes anteriores de esta validacion
       APPEND VALUE #( %tky        = course-%tky
                       %state_area = 'VALIDATE_COURSE' ) TO reported-course.
+
+      IF course-Teacher IS INITIAL.
+        APPEND VALUE #( %tky = course-%tky ) TO failed-course.
+        APPEND VALUE #( %tky        = course-%tky
+                        %state_area = 'VALIDATE_COURSE'
+                        %msg        = new_message( id = '00' number = '398' severity = if_abap_behv_message=>severity-error
+                                        v1 = 'El profesor es obligatorio' )
+                        %element-Teacher = if_abap_behv=>mk-on ) TO reported-course.
+      ENDIF.
 
       IF course-StartDate IS NOT INITIAL AND course-EndDate IS NOT INITIAL
          AND course-EndDate < course-StartDate.
