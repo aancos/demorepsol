@@ -17,7 +17,7 @@ builder:
       configuration:
         target:
           # Destino de BAS hacia el S/4HANA on-premise (ajusta el nombre)
-          destination: S4_ONPREM
+          destination: S4_Antonio
           # client: "100"
         app:
           name: ZAS_ASISTENCIA
