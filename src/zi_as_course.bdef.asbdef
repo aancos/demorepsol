@@ -15,7 +15,7 @@ authorization master ( global )
 
   field ( numbering : managed, readonly ) CourseUUID;
   field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
-  field ( mandatory ) CourseID, CourseName, StartDate, EndDate;
+  field ( mandatory ) CourseID, CourseName, Teacher, StartDate, EndDate;
 
   association _Student { create; with draft; }
   association _Session { create; with draft; }
