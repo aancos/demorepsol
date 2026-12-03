@@ -1,5 +1,5 @@
 {
-  "_version": "1.60.0",
+  "_version": "1.32.0",
   "sap.app": {
     "id": "zas.asistencia",
     "type": "application",
@@ -49,8 +49,8 @@
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
           "bundleName": "zas.asistencia.i18n.i18n",
-          "supportedLocales": [""],
-          "fallbackLocale": ""
+          "supportedLocales": ["", "en"],
+          "fallbackLocale": "en"
         }
       },
       "": {
