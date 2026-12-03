@@ -1,0 +1,28 @@
+specVersion: "3.0"
+metadata:
+  name: zas.asistencia
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: webapp
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+      - "/localService/**"
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          # Destino de BAS hacia el S/4HANA on-premise (ajusta el nombre)
+          destination: S4_ONPREM
+          # client: "100"
+        app:
+          name: ZAS_ASISTENCIA
+          description: Control de asistencia a cursos
+          package: ZREPSOL
+          transport: S4DK900499
+        exclude:
+          - /test/

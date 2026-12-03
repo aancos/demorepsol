@@ -1,0 +1,126 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zas.asistencia",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_as_asistencia_o4/srvd/sap/zui_as_asistencia/0001/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "intent1": {
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          },
+          "semanticObject": "ZASISTENCIA",
+          "action": "manage"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "zas.asistencia.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        { "pattern": ":?query:", "name": "CourseList", "target": "CourseList" },
+        { "pattern": "Course({key}):?query:", "name": "CourseObjectPage", "target": "CourseObjectPage" },
+        { "pattern": "Course({key})/_Session({key2}):?query:", "name": "SessionObjectPage", "target": "SessionObjectPage" },
+        { "pattern": "Course({key})/_Student({key2}):?query:", "name": "StudentObjectPage", "target": "StudentObjectPage" }
+      ],
+      "targets": {
+        "CourseList": {
+          "type": "Component",
+          "id": "CourseList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Course",
+              "variantManagement": "Page",
+              "navigation": {
+                "Course": { "detail": { "route": "CourseObjectPage" } }
+              }
+            }
+          }
+        },
+        "CourseObjectPage": {
+          "type": "Component",
+          "id": "CourseObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Course",
+              "navigation": {
+                "_Session": { "detail": { "route": "SessionObjectPage" } },
+                "_Student": { "detail": { "route": "StudentObjectPage" } }
+              }
+            }
+          }
+        },
+        "SessionObjectPage": {
+          "type": "Component",
+          "id": "SessionObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Course/_Session"
+            }
+          }
+        },
+        "StudentObjectPage": {
+          "type": "Component",
+          "id": "StudentObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Course/_Student"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
