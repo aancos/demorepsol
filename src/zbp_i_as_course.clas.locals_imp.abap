@@ -91,6 +91,10 @@ ENDCLASS.
 *--------------------------------------------------------------------*
 CLASS lhc_session DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
+    " Las entidades dependientes con acciones necesitan su propio metodo de autorizacion
+    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+      IMPORTING REQUEST requested_authorizations FOR Session RESULT result.
+
     METHODS generateAttendance FOR MODIFY
       IMPORTING keys FOR ACTION Session~generateAttendance RESULT result.
 
@@ -99,6 +103,10 @@ CLASS lhc_session DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_session IMPLEMENTATION.
+
+  METHOD get_global_authorizations.
+    " Sin restricciones (igual que en el curso)
+  ENDMETHOD.
 
   METHOD generateAttendance.
     " Crea una fila de asistencia (Presente por defecto) para cada alumno
@@ -219,6 +227,9 @@ ENDCLASS.
 *--------------------------------------------------------------------*
 CLASS lhc_attendance DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
+    METHODS get_global_authorizations FOR GLOBAL AUTHORIZATION
+      IMPORTING REQUEST requested_authorizations FOR Attendance RESULT result.
+
     METHODS setPresent FOR MODIFY
       IMPORTING keys FOR ACTION Attendance~setPresent RESULT result.
 
@@ -230,6 +241,10 @@ CLASS lhc_attendance DEFINITION INHERITING FROM cl_abap_behavior_handler.
 ENDCLASS.
 
 CLASS lhc_attendance IMPLEMENTATION.
+
+  METHOD get_global_authorizations.
+    " Sin restricciones (igual que en el curso)
+  ENDMETHOD.
 
   METHOD setPresent.
     MODIFY ENTITIES OF zi_as_course IN LOCAL MODE
